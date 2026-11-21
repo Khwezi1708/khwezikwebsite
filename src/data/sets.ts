@@ -83,6 +83,11 @@ export const genres: GenrePlaylist[] = [
       'https://www.youtube.com/playlist?list=PLfAdeXhWJ94NcXZsI4s-j5FX2IotvYr9F',
     sets: [
       {
+        id: 'KZi3bRsuRLM',
+        title: 'Bairro · Afro House · Sept 2026',
+        channel: 'Bairro',
+      },
+      {
         id: 'mjHE6U_YJXg',
         title: 'Operator Radio Live DJ Set',
         channel: 'KHWEZI K',
