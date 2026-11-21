@@ -6,7 +6,11 @@ import {
   useState,
   type SyntheticEvent,
 } from 'react'
-import { mixcloudEmbed, soundcloudEmbed } from '../data/contact'
+import {
+  mixcloudEmbed,
+  soundcloudEmbed,
+  ziongateEmbed,
+} from '../data/contact'
 import { genres, type GenreKey } from '../data/sets'
 import { useMotionProfile } from '../hooks/useMotionProfile'
 import { BrandMark } from './BrandMark'
@@ -153,6 +157,21 @@ function MixcloudNote() {
       <span className="sets__mixcloud-cue">{cueLabel}</span>
       {note.slice(cueIndex + cueLabel.length)}
     </p>
+  )
+}
+
+function ZiongatePlayer() {
+  return (
+    <div className="sets__audio-frame">
+      <audio
+        className="sets__audio"
+        controls
+        preload="none"
+        src={ziongateEmbed.audioSrc}
+      >
+        <a href={ziongateEmbed.showUrl}>{ziongateEmbed.title}</a>
+      </audio>
+    </div>
   )
 }
 
@@ -313,7 +332,33 @@ export function Sets() {
         <div className="sets__mixcloud">
           <div className="sets__panel-head">
             <div>
-              <p className="sets__tagline">EXT Radio · Guest mix</p>
+              <p className="sets__tagline">{ziongateEmbed.tagline}</p>
+              <p className="sets__mixcloud-note">{ziongateEmbed.note}</p>
+            </div>
+            <a
+              className="sets__channel"
+              href={ziongateEmbed.showUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open show →
+            </a>
+          </div>
+          <p className="sets__embed-fallback">
+            <a
+              href={ziongateEmbed.showUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Listen on Echobox →
+            </a>
+          </p>
+        </div>
+
+        <div className="sets__mixcloud">
+          <div className="sets__panel-head">
+            <div>
+              <p className="sets__tagline">{mixcloudEmbed.tagline}</p>
               <MixcloudNote />
             </div>
             <a
@@ -485,7 +530,31 @@ export function Sets() {
       >
         <div className="sets__panel-head">
           <div>
-            <p className="sets__tagline">EXT Radio · Guest mix</p>
+            <p className="sets__tagline">{ziongateEmbed.tagline}</p>
+            <p className="sets__mixcloud-note">{ziongateEmbed.note}</p>
+          </div>
+          <a
+            className="sets__channel"
+            href={ziongateEmbed.showUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open show →
+          </a>
+        </div>
+        <ZiongatePlayer />
+      </motion.div>
+
+      <motion.div
+        className="sets__mixcloud"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={viewport}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="sets__panel-head">
+          <div>
+            <p className="sets__tagline">{mixcloudEmbed.tagline}</p>
             <MixcloudNote />
           </div>
           <a

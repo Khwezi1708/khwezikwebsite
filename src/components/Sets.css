@@ -349,6 +349,17 @@
   border: 0;
 }
 
+.sets__audio-frame {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.sets__audio {
+  width: 100%;
+  height: 2.75rem;
+  accent-color: var(--honey);
+}
+
 .sets__sc-frame iframe,
 .sets__mc-frame iframe {
   position: absolute;

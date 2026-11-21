@@ -3,7 +3,13 @@ import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { bio } from '../src/data/bio'
 import { collabLooks } from '../src/data/collabs'
-import { contact, mixcloudEmbed, socials, soundcloudEmbed } from '../src/data/contact'
+import {
+  contact,
+  mixcloudEmbed,
+  socials,
+  soundcloudEmbed,
+  ziongateEmbed,
+} from '../src/data/contact'
 import { gigs } from '../src/data/gigs'
 import { sectionRoutes } from '../src/data/sections'
 import { genres } from '../src/data/sets'
@@ -163,6 +169,7 @@ export function buildHomepagePrerenderHtml(): string {
           )
           .join('\n')}
       </ul>
+      <p><a href="${escapeHtml(ziongateEmbed.showUrl)}">${escapeHtml(ziongateEmbed.title)} — ${escapeHtml(ziongateEmbed.note)}</a></p>
       <p><a href="${escapeHtml(mixcloudEmbed.showUrl)}?start=${mixcloudEmbed.startSeconds}">${escapeHtml(mixcloudEmbed.title)} — ${escapeHtml(mixcloudEmbed.note)}</a></p>
     </section>
 

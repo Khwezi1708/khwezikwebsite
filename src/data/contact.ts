@@ -67,9 +67,21 @@ export const soundcloudEmbed = {
   ],
 } as const
 
+/** Guest mix — Ziongate FM #50 on Echobox Radio (7 Nov 2026). */
+export const ziongateEmbed = {
+  title: 'Ziongate FM #50 w/ Khwezi',
+  tagline: 'Ziongate FM · Echobox Radio',
+  note: 'KHWEZI K guest mix on Ziongate FM — 7 Nov 2026',
+  showUrl:
+    'https://www.echobox.radio/shows/ziongate-fm?episode=2026-11-07%2019:00:00',
+  audioSrc:
+    'https://media.echobox.radio/2026/11/Ziongate%20FM%20%2350%20w%20Khwezi%20-%2007-11-26.mp3',
+} as const
+
 /** Guest mix — EXT Radio / Afro Affy; KHWEZI K from 1:19:30. */
 export const mixcloudEmbed = {
   title: 'Afro Affy Show 17 · EXT Radio',
+  tagline: 'EXT Radio · Guest mix',
   showUrl: 'https://www.mixcloud.com/AfroAffy/afro-affy-show-17/',
   note: 'KHWEZI K guest mix at the Afro Affy Radio Show from 1:19:30',
   /** Displayed in Marula Honey in the Sets note */
