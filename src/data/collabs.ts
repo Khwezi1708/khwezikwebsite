@@ -31,7 +31,7 @@ export const collabLooks: CollabLook[] = [
     body: '',
     tagline: 'Bold & Feminine.',
     taglineTone: 'coral',
-    postsIntro: 'A look into my collaboration with GATELESS:',
+    postsIntro: 'A look into my collaboration with Gateless Seoul:',
     instagramPosts: [
       'https://www.instagram.com/p/DgXJp2SEXNY/',
       'https://www.instagram.com/p/Df9aGD1udAd/',
