@@ -298,7 +298,11 @@ function CollabCopy({
         {look.lead ? <p className="collab__lead">{look.lead}</p> : null}
         {look.body ? <p className="collab__body">{look.body}</p> : null}
         {look.tagline ? (
-          <p className="collab__tagline">{look.tagline}</p>
+          <p
+            className={`collab__tagline collab__tagline--${look.taglineTone ?? 'honey'}`}
+          >
+            {look.tagline}
+          </p>
         ) : null}
         {look.credits.length > 0 ? (
           <ul className="collab__credits">
@@ -363,7 +367,7 @@ function CollabCopy({
       ) : null}
       {look.tagline ? (
         <motion.p
-          className="collab__tagline"
+          className={`collab__tagline collab__tagline--${look.taglineTone ?? 'honey'}`}
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewport}

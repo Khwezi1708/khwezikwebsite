@@ -67,6 +67,18 @@
   color: var(--honey);
 }
 
+.collab__tagline--honey {
+  color: var(--honey);
+}
+
+.collab__tagline--coral {
+  color: var(--coral);
+}
+
+.collab__tagline--rosewood {
+  color: var(--rosewood);
+}
+
 .collab__posts-intro {
   margin: 0 0 0.35rem;
   color: var(--cream-60);

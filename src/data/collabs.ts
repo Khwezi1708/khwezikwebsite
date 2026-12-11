@@ -12,6 +12,8 @@ export type CollabLook = {
   body: string
   /** Optional short line under the body (e.g. brand motto). */
   tagline?: string
+  /** Tagline accent — defaults to honey (ADR-style). */
+  taglineTone?: 'honey' | 'coral' | 'rosewood'
   /** Optional intro above the Instagram gallery. */
   postsIntro?: string
   images?: readonly string[]
@@ -27,6 +29,8 @@ export const collabLooks: CollabLook[] = [
     credits: [],
     lead: 'Based in Seoul, South Korea, GATELESS is a designer fashion brand defined by its bold aesthetic and distinctive approach to contemporary style. Blending streetwear influences with feminine expression, the brand creates a balance between confidence, sophistication and individuality. With an emphasis on self-expression and effortless styling, GATELESS creates distinctive pieces that make an impression beyond passing trends.',
     body: '',
+    tagline: 'Bold & Feminine.',
+    taglineTone: 'coral',
     postsIntro: 'A look into my collaboration with GATELESS:',
     instagramPosts: [
       'https://www.instagram.com/p/DgXJp2SEXNY/',
