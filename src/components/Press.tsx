@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from 'react'
 import { pressPack } from '../data/contact'
+import { trackGa4Event } from '../lib/ga4'
 import { useMotionProfile } from '../hooks/useMotionProfile'
 import './Press.css'
 
@@ -180,6 +181,7 @@ export function Press() {
       return
     }
 
+    trackGa4Event('press_pack_unlock')
     window.open(pressPack.url, '_blank', 'noopener,noreferrer')
     closeModal()
   }
@@ -214,7 +216,10 @@ export function Press() {
             <button
               type="button"
               className="press__link"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                trackGa4Event('press_pack_open')
+                setOpen(true)
+              }}
             >
               Go to presspack
             </button>
@@ -253,7 +258,10 @@ export function Press() {
           <button
             type="button"
             className="press__link"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              trackGa4Event('press_pack_open')
+              setOpen(true)
+            }}
           >
             Go to presspack
           </button>

@@ -5,6 +5,7 @@ import {
   type CollabLook,
 } from '../data/collabs'
 import { useMotionProfile } from '../hooks/useMotionProfile'
+import { trackGa4Event, trackGa4SectionViewOnce } from '../lib/ga4'
 import { BrandMark } from './BrandMark'
 import './Collabs.css'
 
@@ -138,7 +139,16 @@ function InstagramPosts({
       <ul className="collab__ig-links">
         {posts.map((permalink) => (
           <li key={permalink}>
-            <a href={permalink} target="_blank" rel="noopener noreferrer">
+            <a
+              href={permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('collab_instagram_click', {
+                  destination: permalink,
+                })
+              }
+            >
               View on Instagram →
             </a>
           </li>
@@ -156,7 +166,16 @@ function InstagramPosts({
             data-instgrm-permalink={permalink}
             data-instgrm-version="14"
           >
-            <a href={permalink} target="_blank" rel="noopener noreferrer">
+            <a
+              href={permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('collab_instagram_click', {
+                  destination: permalink,
+                })
+              }
+            >
               View this post on Instagram
             </a>
           </blockquote>
@@ -202,7 +221,13 @@ function CollabMedia({
                   <button
                     type="button"
                     className="collab__shot-btn"
-                    onClick={() => setLightbox({ src, alt })}
+                    onClick={() => {
+                      trackGa4Event('collab_image_open', {
+                        partners: look.partners,
+                        image_index: index + 1,
+                      })
+                      setLightbox({ src, alt })
+                    }}
                     aria-label={`Open image ${index + 1}`}
                   >
                     <img
@@ -232,7 +257,13 @@ function CollabMedia({
                 <button
                   type="button"
                   className="collab__shot-btn"
-                  onClick={() => setLightbox({ src, alt })}
+                  onClick={() => {
+                    trackGa4Event('collab_image_open', {
+                      partners: look.partners,
+                      image_index: index + 1,
+                    })
+                    setLightbox({ src, alt })
+                  }}
                   aria-label={`Open image ${index + 1}`}
                 >
                   <img src={src} alt={alt} loading="lazy" />
@@ -454,6 +485,8 @@ export function Collabs() {
     src: string
     alt: string
   } | null>(null)
+
+  useEffect(() => trackGa4SectionViewOnce('collabs', 'collab_view'), [])
 
   useEffect(() => {
     if (!lightbox) return

@@ -13,6 +13,7 @@ import {
 } from '../data/contact'
 import { genres, type GenreKey } from '../data/sets'
 import { useMotionProfile } from '../hooks/useMotionProfile'
+import { trackGa4Event } from '../lib/ga4'
 import { BrandMark } from './BrandMark'
 import './Sets.css'
 
@@ -242,6 +243,11 @@ export function Sets() {
         href={playlist.playlistUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() =>
+          trackGa4Event('youtube_playlist_click', {
+            genre: playlist.key,
+          })
+        }
       >
         Full playlist on YouTube →
       </a>
@@ -287,6 +293,14 @@ export function Sets() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Watch ${set.title} on YouTube`}
+                  onClick={() =>
+                    trackGa4Event('youtube_set_click', {
+                      video_id: set.id,
+                      video_title: set.title,
+                      genre: playlist.key,
+                      channel: set.channel,
+                    })
+                  }
                 >
                   <YouTubeThumb id={set.id} />
                   <span className="set__play" aria-hidden="true" />
@@ -307,21 +321,30 @@ export function Sets() {
               href={soundcloudEmbed.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('soundcloud_click', { link_type: 'profile' })
+              }
             >
               Open profile →
             </a>
           </div>
           <div className="sets__sc-grid">
-            {soundcloudEmbed.playlists.map((playlist) => (
-              <div key={playlist.key} className="sets__sc-playlist">
+            {soundcloudEmbed.playlists.map((scPlaylist) => (
+              <div key={scPlaylist.key} className="sets__sc-playlist">
                 <div className="sets__sc-playlist-head">
                   <a
-                    className={`sets__channel sets__sc-link sets__sc-link--${playlist.key}`}
-                    href={playlist.setUrl}
+                    className={`sets__channel sets__sc-link sets__sc-link--${scPlaylist.key}`}
+                    href={scPlaylist.setUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackGa4Event('soundcloud_click', {
+                        link_type: 'playlist',
+                        playlist: scPlaylist.key,
+                      })
+                    }
                   >
-                    {playlist.label} →
+                    {scPlaylist.label} →
                   </a>
                 </div>
               </div>
@@ -340,6 +363,9 @@ export function Sets() {
               href={ziongateEmbed.showUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('guest_mix_click', { source: 'ziongate' })
+              }
             >
               Open show →
             </a>
@@ -349,6 +375,9 @@ export function Sets() {
               href={ziongateEmbed.showUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('guest_mix_click', { source: 'ziongate' })
+              }
             >
               Listen on Echobox →
             </a>
@@ -366,6 +395,9 @@ export function Sets() {
               href={`${mixcloudEmbed.showUrl}?start=${mixcloudEmbed.startSeconds}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('guest_mix_click', { source: 'mixcloud' })
+              }
             >
               Open show →
             </a>
@@ -375,6 +407,9 @@ export function Sets() {
               href={`${mixcloudEmbed.showUrl}?start=${mixcloudEmbed.startSeconds}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackGa4Event('guest_mix_click', { source: 'mixcloud' })
+              }
             >
               Listen on Mixcloud →
             </a>
@@ -455,6 +490,14 @@ export function Sets() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Watch ${set.title} on YouTube`}
+                  onClick={() =>
+                    trackGa4Event('youtube_set_click', {
+                      video_id: set.id,
+                      video_title: set.title,
+                      genre: playlist.key,
+                      channel: set.channel,
+                    })
+                  }
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={viewport}
@@ -490,30 +533,39 @@ export function Sets() {
             href={soundcloudEmbed.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackGa4Event('soundcloud_click', { link_type: 'profile' })
+            }
           >
             Open profile →
           </a>
         </div>
         <div className="sets__sc-grid">
-          {soundcloudEmbed.playlists.map((playlist) => (
-            <div key={playlist.key} className="sets__sc-playlist">
+          {soundcloudEmbed.playlists.map((scPlaylist) => (
+            <div key={scPlaylist.key} className="sets__sc-playlist">
               <div className="sets__sc-playlist-head">
                 <a
-                  className={`sets__channel sets__sc-link sets__sc-link--${playlist.key}`}
-                  href={playlist.setUrl}
+                  className={`sets__channel sets__sc-link sets__sc-link--${scPlaylist.key}`}
+                  href={scPlaylist.setUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackGa4Event('soundcloud_click', {
+                      link_type: 'playlist',
+                      playlist: scPlaylist.key,
+                    })
+                  }
                 >
-                  {playlist.label} →
+                  {scPlaylist.label} →
                 </a>
               </div>
               <div className="sets__sc-frame">
                 <iframe
-                  title={`${playlist.label} on SoundCloud`}
+                  title={`${scPlaylist.label} on SoundCloud`}
                   allow="autoplay; encrypted-media"
                   loading="lazy"
                   scrolling="no"
-                  src={playlist.playerSrc}
+                  src={scPlaylist.playerSrc}
                 />
               </div>
             </div>
@@ -538,6 +590,9 @@ export function Sets() {
             href={ziongateEmbed.showUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackGa4Event('guest_mix_click', { source: 'ziongate' })
+            }
           >
             Open show →
           </a>
@@ -562,6 +617,9 @@ export function Sets() {
             href={`${mixcloudEmbed.showUrl}?start=${mixcloudEmbed.startSeconds}`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackGa4Event('guest_mix_click', { source: 'mixcloud' })
+            }
           >
             Open show →
           </a>

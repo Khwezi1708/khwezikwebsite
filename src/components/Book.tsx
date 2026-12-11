@@ -7,6 +7,7 @@ import {
 import { motion } from 'framer-motion'
 import { contact, socials } from '../data/contact'
 import { useMotionProfile } from '../hooks/useMotionProfile'
+import { trackGa4Event } from '../lib/ga4'
 import { BrandMark } from './BrandMark'
 import { Press } from './Press'
 import './Book.css'
@@ -206,7 +207,13 @@ function BookStatic({
         <div className="book__sheet">
           <div className="book__aside">
             <p className="book__aside-label">Bookings</p>
-            <a className="book__aside-mail" href={`mailto:${contact.email}`}>
+            <a
+              className="book__aside-mail"
+              href={`mailto:${contact.email}`}
+              onClick={() =>
+                trackGa4Event('email_click', { email_type: 'bookings' })
+              }
+            >
               {contact.email}
             </a>
             <p className="book__aside-label book__aside-label--follow">
@@ -215,6 +222,9 @@ function BookStatic({
             <a
               className="book__aside-mail"
               href={`mailto:${contact.partnershipsEmail}`}
+              onClick={() =>
+                trackGa4Event('email_click', { email_type: 'partnerships' })
+              }
             >
               {contact.partnershipsEmail}
             </a>
@@ -243,6 +253,11 @@ function BookStatic({
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackGa4Event('social_click', {
+                        social_network: social.id,
+                      })
+                    }
                   >
                     {social.label}
                   </a>
@@ -324,7 +339,13 @@ function BookMotion({
             transition={{ duration: 0.7, ease: easeOut, delay: 0.2 }}
           >
             <p className="book__aside-label">Bookings</p>
-            <a className="book__aside-mail" href={`mailto:${contact.email}`}>
+            <a
+              className="book__aside-mail"
+              href={`mailto:${contact.email}`}
+              onClick={() =>
+                trackGa4Event('email_click', { email_type: 'bookings' })
+              }
+            >
               {contact.email}
             </a>
             <p className="book__aside-label book__aside-label--follow">
@@ -333,6 +354,9 @@ function BookMotion({
             <a
               className="book__aside-mail"
               href={`mailto:${contact.partnershipsEmail}`}
+              onClick={() =>
+                trackGa4Event('email_click', { email_type: 'partnerships' })
+              }
             >
               {contact.partnershipsEmail}
             </a>
@@ -377,6 +401,11 @@ function BookMotion({
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackGa4Event('social_click', {
+                        social_network: social.id,
+                      })
+                    }
                   >
                     {social.label}
                   </a>
@@ -453,6 +482,11 @@ export function Book() {
 
       if (!ok) throw new Error(payload?.message ?? 'Send failed')
 
+      trackGa4Event('contact_form_submit', {
+        topic: form.topic,
+        destination:
+          form.topic === 'partnerships' ? 'partnerships' : 'bookings',
+      })
       setStatus('success')
       setForm(initialForm)
     } catch {

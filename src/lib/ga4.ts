@@ -40,14 +40,65 @@ export function initGa4(): void {
 
 /** SPA pageview for path-based section routes. */
 export function trackGa4Pageview(path = window.location.pathname): void {
+  trackGa4Event('page_view', {
+    page_path: path || '/',
+    page_location: window.location.href,
+    page_title: document.title,
+  })
+}
+
+type Ga4Param = string | number | boolean | undefined
+
+/** Fire a custom GA4 event (also used for key events in the GA UI). */
+export function trackGa4Event(
+  name: string,
+  params?: Record<string, Ga4Param>,
+): void {
   if (!canTrack()) return
   initGa4()
   if (!window.gtag) return
 
-  const pagePath = path || '/'
-  window.gtag('event', 'page_view', {
-    page_path: pagePath,
-    page_location: window.location.href,
-    page_title: document.title,
-  })
+  const cleaned: Record<string, string | number | boolean> = {}
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined) cleaned[key] = value
+    }
+  }
+
+  window.gtag('event', name, cleaned)
+}
+
+/** Fire once per browser session when a section scrolls into view. */
+export function trackGa4SectionViewOnce(
+  sectionId: string,
+  eventName: string,
+): () => void {
+  if (typeof window === 'undefined' || !canTrack()) return () => {}
+
+  const storageKey = `ga4_section_${sectionId}`
+  try {
+    if (sessionStorage.getItem(storageKey)) return () => {}
+  } catch {
+    // private mode / blocked storage — still observe once this page load
+  }
+
+  const el = document.getElementById(sectionId)
+  if (!el) return () => {}
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return
+      try {
+        sessionStorage.setItem(storageKey, '1')
+      } catch {
+        // ignore
+      }
+      trackGa4Event(eventName, { section_id: sectionId })
+      observer.disconnect()
+    },
+    { threshold: 0.35 },
+  )
+
+  observer.observe(el)
+  return () => observer.disconnect()
 }
