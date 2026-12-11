@@ -206,7 +206,12 @@ export function Sets() {
             role="tab"
             aria-selected={isActive}
             className={`sets__tab sets__tab--${genre.key} ${isActive ? 'is-active' : ''}`}
-            onClick={() => setActive(genre.key)}
+            onClick={() => {
+              if (genre.key !== active) {
+                trackGa4Event('genre_tab_click', { genre: genre.key })
+              }
+              setActive(genre.key)
+            }}
           >
             {isActive &&
               (soft ? (

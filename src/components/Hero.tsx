@@ -7,6 +7,7 @@ import {
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { contact, hero } from '../data/contact'
 import { useMotionProfile } from '../hooks/useMotionProfile'
+import { trackGa4Event } from '../lib/ga4'
 import { BrandMark } from './BrandMark'
 import './Hero.css'
 
@@ -212,10 +213,22 @@ function HeroStatic() {
           {contact.tagline}
         </motion.p>
         <div className="hero__ctas">
-          <a className="btn btn--clay" href="/sets">
+          <a
+            className="btn btn--clay"
+            href="/sets"
+            onClick={() =>
+              trackGa4Event('hero_cta_click', { cta: 'watch_sets' })
+            }
+          >
             Watch sets
           </a>
-          <a className="btn btn--ghost" href="/contact">
+          <a
+            className="btn btn--ghost"
+            href="/contact"
+            onClick={() =>
+              trackGa4Event('hero_cta_click', { cta: 'contact' })
+            }
+          >
             Contact
           </a>
         </div>
@@ -328,10 +341,22 @@ function HeroMotion() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.58 }}
         >
-          <a className="btn btn--clay" href="/sets">
+          <a
+            className="btn btn--clay"
+            href="/sets"
+            onClick={() =>
+              trackGa4Event('hero_cta_click', { cta: 'watch_sets' })
+            }
+          >
             Watch sets
           </a>
-          <a className="btn btn--ghost" href="/contact">
+          <a
+            className="btn btn--ghost"
+            href="/contact"
+            onClick={() =>
+              trackGa4Event('hero_cta_click', { cta: 'contact' })
+            }
+          >
             Contact
           </a>
         </motion.div>

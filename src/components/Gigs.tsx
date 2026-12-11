@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { gigs, type Gig } from '../data/gigs'
 import { useMotionProfile } from '../hooks/useMotionProfile'
+import { trackGa4Event } from '../lib/ga4'
 import { BrandMark } from './BrandMark'
 import './Gigs.css'
 
@@ -22,6 +23,12 @@ function TicketCell({ gig }: { gig: Gig }) {
         href={gig.ticketUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() =>
+          trackGa4Event('ticket_click', {
+            event_name: gig.eventName,
+            city: gig.city,
+          })
+        }
       >
         Tickets
       </a>
