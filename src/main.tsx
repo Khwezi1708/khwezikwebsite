@@ -7,6 +7,7 @@ import {
   applyMotionDocumentClasses,
   useMotionProfile,
 } from './hooks/useMotionProfile'
+import { initClarity } from './lib/clarity'
 import { initGa4, trackGa4Pageview } from './lib/ga4'
 import {
   installSectionLinkInterception,
@@ -31,6 +32,7 @@ function PublicSite() {
   useEffect(() => {
     migrateHashToPath()
     initGa4()
+    initClarity()
     trackPublicView()
 
     const cancelScroll = scheduleScrollToLocationSection('auto')

@@ -10,6 +10,12 @@ export const analyticsGate = {
  */
 export const gaMeasurementId = 'G-JMMR3JYPCZ'
 
+/**
+ * Microsoft Clarity project ID (public; appears in page source).
+ * Leave empty to disable Clarity.
+ */
+export const clarityProjectId = 'zrc9yyd6kq'
+
 /** Abacus counter namespace (CountAPI replacement). */
 export const trafficNamespace = 'khwezik-com' as const
 
