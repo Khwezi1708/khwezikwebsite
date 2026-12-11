@@ -30,7 +30,7 @@ export const collabLooks: CollabLook[] = [
     lead: 'Based in Seoul, South Korea, GATELESS is a designer fashion brand defined by its bold aesthetic and distinctive approach to contemporary style. Blending streetwear influences with feminine expression, the brand creates a balance between confidence, sophistication and individuality. With an emphasis on self-expression and effortless styling, GATELESS creates distinctive pieces that make an impression beyond passing trends.',
     body: '',
     tagline: 'Bold & Feminine.',
-    taglineTone: 'coral',
+    taglineTone: 'rosewood',
     postsIntro: 'A look into my collaboration with Gateless Seoul:',
     instagramPosts: [
       'https://www.instagram.com/p/DgXJp2SEXNY/',
