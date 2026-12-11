@@ -22,6 +22,19 @@ export type CollabLook = {
 /** Fashion / visual collaborations. */
 export const collabLooks: CollabLook[] = [
   {
+    id: 'gateless-seoul',
+    partners: 'KHWEZI K x Gateless Seoul',
+    credits: [],
+    lead: 'Based in Seoul, South Korea, GATELESS is a designer fashion brand defined by its bold aesthetic and distinctive approach to contemporary style. Blending streetwear influences with feminine expression, the brand creates a balance between confidence, sophistication and individuality. With an emphasis on self-expression and effortless styling, GATELESS creates distinctive pieces that make an impression beyond passing trends.',
+    body: '',
+    postsIntro: 'A look into my collaboration with GATELESS:',
+    instagramPosts: [
+      'https://www.instagram.com/p/DgXJp2SEXNY/',
+      'https://www.instagram.com/p/Df9aGD1udAd/',
+      'https://www.instagram.com/p/De_opoPjlRM/',
+    ],
+  },
+  {
     id: 'glotto-mav-look-1',
     partners: 'Glotto x Maverick Seizure',
     credits: [
