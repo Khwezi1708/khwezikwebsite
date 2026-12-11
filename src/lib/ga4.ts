@@ -2,7 +2,8 @@ import { gaMeasurementId } from '../data/analytics'
 
 declare global {
   interface Window {
-    dataLayer?: unknown[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    dataLayer?: any[]
     gtag?: (...args: unknown[]) => void
   }
 }
@@ -19,20 +20,22 @@ export function initGa4(): void {
   initialized = true
 
   window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
+  // gtag.js expects the Arguments object on dataLayer (not a plain array).
+  window.gtag = function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments)
   }
+
+  const script = document.createElement('script')
+  script.async = true
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`
+  document.head.appendChild(script)
 
   window.gtag('js', new Date())
   window.gtag('config', gaMeasurementId, {
     send_page_view: false,
     anonymize_ip: true,
   })
-
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`
-  document.head.appendChild(script)
 }
 
 /** SPA pageview for path-based section routes. */
