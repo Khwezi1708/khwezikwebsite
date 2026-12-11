@@ -4,6 +4,12 @@ export const analyticsGate = {
   password: 'kanalytics',
 } as const
 
+/**
+ * Google Analytics 4 Measurement ID (public; appears in page source).
+ * Leave empty to disable GA4.
+ */
+export const gaMeasurementId = 'G-JMMR3JYPCZ'
+
 /** Abacus counter namespace (CountAPI replacement). */
 export const trafficNamespace = 'khwezik-com' as const
 

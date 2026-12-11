@@ -7,6 +7,7 @@ import {
   applyMotionDocumentClasses,
   useMotionProfile,
 } from './hooks/useMotionProfile'
+import { initGa4, trackGa4Pageview } from './lib/ga4'
 import {
   installSectionLinkInterception,
   migrateHashToPath,
@@ -19,16 +20,22 @@ import './styles/global.css'
 
 applyMotionDocumentClasses()
 
+function trackPublicView() {
+  void recordPageview()
+  trackGa4Pageview()
+}
+
 function PublicSite() {
   const { soft } = useMotionProfile()
 
   useEffect(() => {
     migrateHashToPath()
-    void recordPageview()
+    initGa4()
+    trackPublicView()
 
     const cancelScroll = scheduleScrollToLocationSection('auto')
     const cancelIntercept = installSectionLinkInterception(() => {
-      void recordPageview()
+      trackPublicView()
     })
 
     return () => {
